@@ -52,7 +52,7 @@ def build_parser():
     sort = subparsers.add_parser(
         "sort", help= f"Сортировка массива {len(METHODS)} методами по возрастанию или убыванию ", allow_abbrev=False
     )
-    sort.add_argument("--method","-m",required=True,help="bubble, selection, insertion или counting")
+    sort.add_argument("--method","-m",required=True,help="quick, merge, heap, bubble, selection, insertion или counting")
     sort.add_argument("--order", required=False,help="asc — по возрастанию, desc — по убыванию")
     sort.add_argument("--input","-i",required=False,help="Файл с исходным массивом")
     sort.add_argument("--output","-o",required=False,help="Файл для отсортированного массива")
