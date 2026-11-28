@@ -112,7 +112,7 @@ def heap(array, desc = False):
     n = len(array)
     for i in range(n//2-1,0-1,-1):
         sift(array,i,n,desc)
-    for end in range(n//2,0,-1):
+    for end in range(n-1,0,-1):
         array[end], array[0] = array[0], array[end]
         sift(array,0,end,desc)
 

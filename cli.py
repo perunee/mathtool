@@ -62,4 +62,19 @@ def build_parser():
     )
     search.add_argument("--value","-v",required=True,help="Искомое целое число, модуль не больше 1000")
     search.add_argument("--input","-i",required=False,help="Файл с массивом по возрастанию")
+    
+    select =subparsers.add_parser(
+        "select", help ="возвращает значение, которое стояло бы на месте k после сортировки по возрастанию с учётом повторов"
+    )
+    select.add_argument("--rank","-k",required=True,help="Номер статистики, целое число от 1 до длины массива")
+    select.add_argument("--input","-i",required=False,help="Файл с исходным массивом")
+    select.add_argument("--seed",required=False,help="Начальное значение генератора, целое число")
+
+    shuffle = subparsers.add_parser(
+        "shuffle", help="asd"
+    )
+    shuffle.add_argument("--input","-i",required=False,help="Файл с исходным массивом")
+    shuffle.add_argument("--seed",required=False,help="Начальное значение генератора, целое число")
+    shuffle.add_argument("--output","-o",required=False,help="Файл с перемешанным массивом")
+        
     return parser

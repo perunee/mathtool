@@ -607,3 +607,21 @@ python mathtool.py sort -m counting -i calc/small.txt --output calc/small.txt
       quick             0.000222          0.000450          0.001207
       merge             0.001543          0.005616          0.018935
       heap              0.001153          0.004921          0.016217
+
+ЛАБ № 5
+
+ввод:   python mathtool.py select -k 4 -i selection.txt --seed 1
+вывод:  35
+
+ввод:   python mathtool.py select -k 0 -i selection.txt
+вывод:  ОШИБКА: k должно быть от 1 до 9
+
+ввод:   python mathtool.py select -k 10 -i selection.txt
+вывод:  ОШИБКА: k должно быть от 1 до 9
+
+ввод:   python mathtool.py select -k abc -i selection.txt
+вывод:  ОШИБКА: k должно быть целым числом
+
+ввод:   python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+вывод:  Записано элементов: 9 в файл shuffled.txt
+        Массив перемешан

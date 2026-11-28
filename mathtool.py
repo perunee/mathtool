@@ -1,5 +1,5 @@
 import sys
-from calc import equation, stats, series, integration, sorting, arrays
+from calc import equation, stats, series, integration, sorting, arrays, selection
 from cli import build_parser
 import time
 from calc.arrays import MIN_VALUE,MAX_VALUE, MAX_COUNT
@@ -52,11 +52,37 @@ def main(argv):
             return handle_sort(args)
         if args.command =="search":
             return handle_search(args)
-
-    except (ValueError, OSError, KeyError) as error:
+        if args.command =="select":
+            return handle_select(args)
+        if args.command =="shuffle":
+            return handle_shuffle(args)
+    except (ValueError) as error:
         print(f"ОШИБКА: {error}", file=sys.stderr)
         return 1
+    except (OSError) as error:
+        print(f"ОШИБКА: {error}", file=sys.stderr)
+        return 2
+    except (KeyError) as error:
+        print(f"ОШИБКА: {error}", file=sys.stderr)
+        return 3
 
+    
+
+def handle_select(args):
+    array = arrays.get_array(args.input)
+    if args.seed:
+        print(selection.stats(array,args.rank),args.seed)
+    else:
+        print(selection.stats(array,args.rank))
+    return 0
+
+def handle_shuffle(args):
+    array = arrays.get_array(args.input)
+    # get_time(function,array, descending, args.method)
+    arrays.shuffle(array, args.seed)
+    arrays.save_array(args.output, array)
+    print("Массив перемешан")
+    return 0
 
 def handle_sort(args):
     array = arrays.get_array(args.input)

@@ -69,3 +69,9 @@ def double_search(array, isk):
         elif array[mid] < int(isk): left = mid + 1
         else: right = mid - 1
     return None 
+
+def shuffle(array, seed = None):
+    rng = random.Random(seed)
+    for i in range(len(array)-1, 0, -1):
+        j = rng.randint(0,i)
+        array[i],array[j] = array[j], array[i]
