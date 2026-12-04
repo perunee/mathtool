@@ -76,5 +76,8 @@ def build_parser():
     shuffle.add_argument("--input","-i",required=False,help="Файл с исходным массивом")
     shuffle.add_argument("--seed",required=False,help="Начальное значение генератора, целое число")
     shuffle.add_argument("--output","-o",required=False,help="Файл с перемешанным массивом")
-        
+
+    test = subparsers.add_parser(
+        "test", help="python -m unittest discover -s tests -v"
+    )
     return parser

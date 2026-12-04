@@ -17,7 +17,7 @@ def stats(array,k,seed = None):
         raise ValueError("k должно быть целым числом")
     if k < 1 or k > len(array):
         raise ValueError(f"k должно быть от 1 до {len(array)}")
-    rng = random.Random(seed)
+    rng = random.Random()
     return searh(array, 0, len(array)-1,k-1,rng)
 
 def searh(array,left,right,target,rng):

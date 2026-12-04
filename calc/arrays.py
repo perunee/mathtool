@@ -1,6 +1,7 @@
 import random
 
 
+
 MIN_VALUE = -100
 MAX_VALUE = 100
 MAX_COUNT = 1000000

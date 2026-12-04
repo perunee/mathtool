@@ -56,6 +56,8 @@ def main(argv):
             return handle_select(args)
         if args.command =="shuffle":
             return handle_shuffle(args)
+        if args.command =="test":
+            return test()
     except (ValueError) as error:
         print(f"ОШИБКА: {error}", file=sys.stderr)
         return 1
@@ -66,14 +68,22 @@ def main(argv):
         print(f"ОШИБКА: {error}", file=sys.stderr)
         return 3
 
-    
+def test():
+    print("python -m unittest discover -s tests -v")
+    return 0
 
 def handle_select(args):
     array = arrays.get_array(args.input)
+    start = time.perf_counter()
     if args.seed:
-        print(selection.stats(array,args.rank),args.seed)
+        
+        print(selection.stats(array,int(args.rank),args.seed))
+        
     else:
-        print(selection.stats(array,args.rank))
+        print(selection.stats(array,int(args.rank)))
+    fin = time.perf_counter()
+    func_time = fin - start
+    print(func_time)
     return 0
 
 def handle_shuffle(args):
@@ -195,9 +205,6 @@ def handle_solve(args):
     else:
         print(kind,f"x={roots[0]:.3f}")
     return 0
-
-
-
 
 
 if __name__ == "__main__":
