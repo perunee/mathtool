@@ -74,13 +74,14 @@ def test():
 
 def handle_select(args):
     array = arrays.get_array(args.input)
-    start = time.perf_counter()
+    
     if args.seed:
         
-        print(selection.stats(array,int(args.rank),args.seed))
+        print(selection.stats(array,args.rank,args.seed))
         
     else:
-        print(selection.stats(array,int(args.rank)))
+        start = time.perf_counter()
+        print(selection.stats(array,args.rank))
     fin = time.perf_counter()
     func_time = fin - start
     print(func_time)

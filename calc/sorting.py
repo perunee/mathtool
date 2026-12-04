@@ -63,23 +63,23 @@ def counting(array, desc = False, min = MIN_VALUE, max = MAX_VALUE):
 def quick(array, desc = False):
     organize(array,0,len(array)-1,desc)
 def organize(arr,left,right,des):
-    if left>=right: return
-    op = arr[(left+right)//2]
-    i = left 
-    j = right
-    while i <= j:
-        while earlier(arr[i],op,des): i+=1
-        while earlier(op,arr[j],des): j-=1
-        if i<= j:
-            arr[i], arr[j] = arr[j], arr[i]
-            i+=1
-            j-=1
-    if (j - left) < (right - i):
-        organize(arr, left, j, des)
-        left = i
-    else:
-        organize(arr, i, right, des)
-        right = j 
+    while left < right:
+        op = arr[(left+right)//2]
+        i = left 
+        j = right
+        while i <= j:
+            while earlier(arr[i],op,des): i+=1
+            while earlier(op,arr[j],des): j-=1
+            if i<= j:
+                arr[i], arr[j] = arr[j], arr[i]
+                i+=1
+                j-=1
+        if (j - left) < (right - i):
+            organize(arr, left, j, des)
+            left = i
+        else:
+            organize(arr, i, right, des)
+            right = j 
 
 def merge(array, desc = False):
     organize_merge(array,0,len(array)-1,desc)
